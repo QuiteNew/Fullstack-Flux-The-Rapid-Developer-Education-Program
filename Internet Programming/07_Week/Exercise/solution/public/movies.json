@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "The Shawshank Redemption", "year": 1994, "rating": 9.3, "genres": ["Drama"] },
+  { "id": 2, "title": "Spirited Away", "year": 2001, "rating": 8.6, "genres": ["Animation", "Fantasy"] },
+  { "id": 3, "title": "Parasite", "year": 2019, "rating": 8.5, "genres": ["Thriller", "Drama"] },
+  { "id": 4, "title": "Before the Rain", "year": 1994, "rating": 8.0, "genres": ["Drama", "War"] },
+  { "id": 5, "title": "Arrival", "year": 2016, "rating": 7.9, "genres": ["Science Fiction", "Drama"] },
+  { "id": 6, "title": "Honeyland", "year": 2019, "rating": 8.0, "genres": ["Documentary"] }
+]
