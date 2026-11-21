@@ -1,0 +1,17 @@
+
+<main class="main">
+  <div class="content">
+    <div class="left-side">
+      <h1> {{ value() }} </h1>
+
+      <button (click)="increment()">+</button>
+      <button (click)="decrement()" [disabled]="isZero()">-</button>
+      <button (click)="reset()">Reset</button>
+      <div> {{ value() }} is {{ oddEven() }}</div>
+    </div>
+  </div>
+</main>
+
+
+
+<router-outlet />
