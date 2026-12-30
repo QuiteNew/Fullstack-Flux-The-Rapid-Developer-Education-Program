@@ -1,0 +1,17 @@
+<header>
+  <h1>Lecture 10 — observables in Angular</h1>
+  <nav>
+    <a routerLink="/users" routerLinkActive="active">4. Users (HttpClient)</a>
+    <a routerLink="/posts" routerLinkActive="active">5. Posts (httpResource)</a>
+    <a routerLink="/search" routerLinkActive="active">6. Search (RxJS)</a>
+    <a routerLink="/search-signals" routerLinkActive="active">6. Search (signals)</a>
+  </nav>
+  <p class="busy" aria-live="polite">
+    @if (busy.busy()) {
+      {{ busy.running() }} request(s) running…
+    }
+  </p>
+</header>
+<main>
+  <router-outlet />
+</main>

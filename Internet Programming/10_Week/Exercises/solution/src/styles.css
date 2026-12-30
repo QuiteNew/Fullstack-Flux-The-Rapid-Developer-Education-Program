@@ -1,0 +1,9 @@
+:root { font-family: system-ui, sans-serif; font-size: 17px; color: #1d1d1f; }
+body { margin: 0; padding: 1.5rem 2rem; max-width: 60rem; }
+input, select, button { font: inherit; padding: 0.25rem 0.5rem; }
+table { border-collapse: collapse; }
+th, td { text-align: left; padding: 0.3rem 0.8rem; border-bottom: 1px solid #ddd; }
+.error { color: #b00020; font-weight: 600; }
+.status code { background: #f1f1f4; padding: 0 0.3rem; }
+.jokes li { margin-bottom: 0.5rem; }
+.posts .meta { color: #555; font-size: 0.9em; margin: 0 0.5rem; }

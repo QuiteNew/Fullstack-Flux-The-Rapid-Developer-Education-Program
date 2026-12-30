@@ -1,0 +1,34 @@
+<h2>Users</h2>
+@let state = users();
+@switch (state.status) {
+  @case ('loading') {
+    <p role="status">Loading users…</p>
+  }
+  @case ('error') {
+    <p role="alert" class="error">{{ state.message }}</p>
+  }
+  @case ('loaded') {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Handle</th>
+          <th scope="col">Email</th>
+          <th scope="col">City</th>
+          <th scope="col">Company</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of state.value; track user.id) {
+          <tr>
+            <td>{{ user.name }}</td>
+            <td>{{ user.handle }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.city }}</td>
+            <td>{{ user.company }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}

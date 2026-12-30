@@ -1,0 +1,65 @@
+<h2>Posts by user</h2>
+
+<label>
+  User
+  <select [value]="userId() ?? ''" (change)="choose($any($event.target).value)">
+    <option value="">(nobody)</option>
+    @for (id of ids; track id) {
+      <option [value]="id">{{ id }}{{ id === '11' ? ' (does not exist)' : '' }}</option>
+    }
+  </select>
+</label>
+<label>
+  Order
+  <select [value]="order()" (change)="order.set($any($event.target).value)">
+    <option value="newest">newest first</option>
+    <option value="likes">most liked first</option>
+  </select>
+</label>
+<button type="button" (click)="posts.reload()" [disabled]="userId() === undefined">Reload</button>
+<p class="status">user: <code>{{ user.status() }}</code>, posts: <code>{{ posts.status() }}</code></p>
+
+@if (userId() === undefined) {
+  <p>Choose a user.</p>
+} @else {
+  @if (user.isLoading()) {
+    <p role="status">Loading the user…</p>
+  } @else if (user.error()) {
+    <p role="alert" class="error">User {{ userId() }} could not be loaded ({{ user.statusCode() }}).</p>
+  } @else if (user.hasValue()) {
+    <h3>{{ user.value().name }} <small>{{ user.value().handle }}, {{ user.value().city }}</small></h3>
+  }
+
+  @if (posts.isLoading()) {
+    <p role="status">Loading posts…</p>
+  } @else if (posts.error()) {
+    <p role="alert" class="error">The posts could not be loaded.</p>
+  } @else if (sorted().length === 0) {
+    <p>No posts.</p>
+  } @else {
+    <ol class="posts">
+      @for (post of sorted(); track post.id) {
+        <li>
+          <span class="title">{{ post.title }}</span>
+          <span class="meta">
+            {{ post.likes }} {{ post.likes === 1 ? 'like' : 'likes' }}
+            @if (post.publishedAt; as date) {
+              · {{ date | date: 'mediumDate' }}
+            }
+          </span>
+          <button type="button" (click)="remove(post)" [disabled]="saving()" [attr.aria-label]="'Delete ' + post.title">×</button>
+        </li>
+      }
+    </ol>
+  }
+
+  @if (user.hasValue()) {
+    <form (submit)="$event.preventDefault(); add(title.value); title.value = ''">
+      <label>New post <input #title placeholder="A title" required /></label>
+      <button type="submit" [disabled]="saving()">Add</button>
+    </form>
+  }
+  @if (saveError()) {
+    <p role="alert" class="error">{{ saveError() }}</p>
+  }
+}

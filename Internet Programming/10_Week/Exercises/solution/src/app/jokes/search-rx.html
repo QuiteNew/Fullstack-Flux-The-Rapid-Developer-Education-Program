@@ -1,0 +1,32 @@
+<h2>Search jokes <small>(RxJS)</small></h2>
+<label>
+  Search
+  <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="e.g. computer" />
+</label>
+
+@let state = results();
+@switch (state.status) {
+  @case ('idle') {
+    <p>Type at least {{ minLength }} letters.</p>
+  }
+  @case ('too-short') {
+    <p>Keep typing: at least {{ minLength }} letters.</p>
+  }
+  @case ('loading') {
+    <p role="status">Searching…</p>
+  }
+  @case ('error') {
+    <p role="alert" class="error">{{ state.message }}</p>
+  }
+  @case ('loaded') {
+    @if (state.value.length === 0) {
+      <p>No jokes found.</p>
+    } @else {
+      <ul class="jokes">
+        @for (joke of state.value; track joke.id) {
+          <li>{{ joke.value }}</li>
+        }
+      </ul>
+    }
+  }
+}

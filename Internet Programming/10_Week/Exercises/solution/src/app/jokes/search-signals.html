@@ -1,0 +1,23 @@
+<h2>Search jokes <small>(signals)</small></h2>
+<label>
+  Search
+  <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="e.g. computer" />
+</label>
+
+@if (settledQuery() === '') {
+  <p>Type at least {{ minLength }} letters.</p>
+} @else if (settledQuery().length < minLength) {
+  <p>Keep typing: at least {{ minLength }} letters.</p>
+} @else if (search.isLoading()) {
+  <p role="status">Searching…</p>
+} @else if (search.error()) {
+  <p role="alert" class="error">The search failed. Try again.</p>
+} @else if (jokes().length === 0) {
+  <p>No jokes found.</p>
+} @else {
+  <ul class="jokes">
+    @for (joke of jokes(); track joke.id) {
+      <li>{{ joke.value }}</li>
+    }
+  </ul>
+}
