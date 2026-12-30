@@ -1,0 +1,101 @@
+<main class="page">
+  <section class="registration-card" aria-labelledby="registration-title">
+    <header class="card-header">
+      <p class="eyebrow">WELCOME</p>
+      <h1 id="registration-title">Create your account</h1>
+      <p class="intro">Join us in just a few steps. All fields are required.</p>
+    </header>
+
+    <form
+      [formRoot]="registrationForm"
+      (input)="onFormInput()"
+    >
+      <div class="field">
+        <label for="full-name">Full name</label>
+        <input
+          id="full-name"
+          type="text"
+          autocomplete="name"
+          [formField]="registrationForm.fullName"
+          [attr.aria-invalid]="registrationForm.fullName().touched() && registrationForm.fullName().invalid() ? 'true' : null"
+          aria-describedby="full-name-error"
+        />
+        <p class="field-error" id="full-name-error" aria-live="polite">
+          @if (registrationForm.fullName().touched() && registrationForm.fullName().invalid()) {
+            @for (error of registrationForm.fullName().errors(); track error) {
+              <span>{{ error.message }}</span>
+            }
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          [formField]="registrationForm.email"
+          [attr.aria-invalid]="registrationForm.email().touched() && registrationForm.email().invalid() ? 'true' : null"
+          aria-describedby="email-error"
+        />
+        <p class="field-error" id="email-error" aria-live="polite">
+          @if (registrationForm.email().touched() && registrationForm.email().invalid()) {
+            @for (error of registrationForm.email().errors(); track error) {
+              <span>{{ error.message }}</span>
+            }
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="new-password"
+          [formField]="registrationForm.password"
+          [attr.aria-invalid]="registrationForm.password().touched() && registrationForm.password().invalid() ? 'true' : null"
+          aria-describedby="password-hint password-error"
+        />
+        <p class="field-hint" id="password-hint">
+          At least 8 characters, including an uppercase letter, a lowercase letter, and a number.
+        </p>
+        <p class="field-error" id="password-error" aria-live="polite">
+          @if (registrationForm.password().touched() && registrationForm.password().invalid()) {
+            @for (error of registrationForm.password().errors(); track error) {
+              <span>{{ error.message }}</span>
+            }
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <input
+          id="confirm-password"
+          type="password"
+          autocomplete="new-password"
+          [formField]="registrationForm.confirmPassword"
+          [attr.aria-invalid]="registrationForm.confirmPassword().touched() && registrationForm.confirmPassword().invalid() ? 'true' : null"
+          aria-describedby="confirm-password-error"
+        />
+        <p class="field-error" id="confirm-password-error" aria-live="polite">
+          @if (registrationForm.confirmPassword().touched() && registrationForm.confirmPassword().invalid()) {
+            @for (error of registrationForm.confirmPassword().errors(); track error) {
+              <span>{{ error.message }}</span>
+            }
+          }
+        </p>
+      </div>
+
+      <button type="submit">Create account</button>
+
+      @if (registrationSuccess()) {
+        <p class="success-message" role="status">
+          Your details are valid and ready to submit.
+        </p>
+      }
+    </form>
+  </section>
+</main>

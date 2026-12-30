@@ -1,0 +1,64 @@
+<h2>Register <small>(reactive forms, as an AI would write it)</small></h2>
+
+@if (registered(); as user) {
+  <p role="status" class="success">Welcome, {{ user.name }}! Your account {{ user.handle }} was created.</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="register()" novalidate class="stacked">
+  <label for="rr-name">Name</label>
+  <input id="rr-name" formControlName="name" autocomplete="name" aria-describedby="rr-name-errors" />
+  <div id="rr-name-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('name'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  <label for="rr-username">Username</label>
+  <input id="rr-username" formControlName="username" autocomplete="username" aria-describedby="rr-username-errors" />
+  <div id="rr-username-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('username'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+    @if (form.controls.username.pending) {
+      <p class="hint">Checking…</p>
+    }
+  </div>
+
+  <label for="rr-email">Email</label>
+  <input id="rr-email" type="email" formControlName="email" autocomplete="email" aria-describedby="rr-email-errors" />
+  <div id="rr-email-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('email'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  <label for="rr-city">City</label>
+  <input id="rr-city" formControlName="city" autocomplete="address-level2" aria-describedby="rr-city-errors" />
+  <div id="rr-city-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('city'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  <label for="rr-password">Password</label>
+  <input id="rr-password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="rr-password-errors" />
+  <div id="rr-password-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('password'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  <label for="rr-confirm">Confirm password</label>
+  <input id="rr-confirm" type="password" formControlName="confirmPassword" autocomplete="new-password" aria-describedby="rr-confirm-errors" />
+  <div id="rr-confirm-errors" class="field-errors" aria-live="polite">
+    @for (message of messagesFor('confirmPassword'); track message) {
+      <p class="error">{{ message }}</p>
+    }
+  </div>
+
+  @if (serverError()) {
+    <p role="alert" class="error">{{ serverError() }}</p>
+  }
+
+  <button type="submit" [disabled]="submitting()">{{ submitting() ? 'Registering…' : 'Register' }}</button>
+</form>

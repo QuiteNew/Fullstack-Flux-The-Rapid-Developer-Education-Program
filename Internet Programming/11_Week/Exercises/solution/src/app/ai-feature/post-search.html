@@ -1,0 +1,8 @@
+<h2>Search posts</h2>
+<input placeholder="Search..." (keyup)="search($event)" />
+<div *ngIf="loading">Loading...</div>
+<ul>
+  <li *ngFor="let post of results">
+    <span [innerHTML]="highlight(post.title)"></span> ({{ post.likes }} likes)
+  </li>
+</ul>

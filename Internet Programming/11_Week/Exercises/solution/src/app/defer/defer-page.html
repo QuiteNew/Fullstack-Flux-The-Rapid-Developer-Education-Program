@@ -1,0 +1,18 @@
+<h2>Exercise 5 — load it when it is needed</h2>
+<p>
+  Scroll down. The chart at the bottom is not part of this page's JavaScript: it is downloaded
+  when its placeholder comes into view. Watch DevTools → Network while you scroll.
+</p>
+
+<div class="spacer" aria-hidden="true">↓ keep scrolling ↓</div>
+
+<h3>Most liked posts</h3>
+@defer (on viewport) {
+  <uacs-likes-chart [posts]="posts.value()" />
+} @placeholder {
+  <p class="chart-placeholder">The chart appears when you scroll here.</p>
+} @loading (minimum 300ms) {
+  <p role="status">Loading the chart…</p>
+} @error {
+  <p role="alert" class="error">The chart could not be loaded.</p>
+}

@@ -1,0 +1,17 @@
+<div class="box">
+  <div class="title">Stay in the loop</div>
+  <img src="/newsletter.svg" width="240" height="120" />
+  <h5>One email a week, no spam</h5>
+  <p class="faint">We send the best posts of the week, every Monday.</p>
+
+  <input placeholder="Your email" [value]="email()" (input)="email.set($any($event.target).value)" [class.bad]="invalid()" />
+  <div class="fake-button" (click)="subscribe()">Subscribe</div>
+
+  @if (subscribed()) {
+    <span class="good">✓</span>
+  }
+  <button class="icon" (click)="email.set('')">
+    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="2" /></svg>
+  </button>
+  <p>Read our privacy policy <a href="/privacy">here</a>.</p>
+</div>

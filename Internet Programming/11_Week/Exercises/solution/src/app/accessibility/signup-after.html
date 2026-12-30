@@ -1,0 +1,49 @@
+<!--
+  What changed, and why:
+  1. A real heading (h2), and the next one is h3, not h5: headings are a table of contents.
+  2. alt text on the image. It only decorates, so alt="" tells screen readers to skip it.
+  3. A <label> for the input. A placeholder is not a label: it disappears as soon as you type.
+  4. A real <button> instead of a <div> with (click): it can be reached with Tab and pressed with Enter or Space.
+  5. The error is text, linked to the input (aria-describedby, aria-invalid), not only a red border.
+  6. The success message is announced (role="status"), not just a ✓ that only eyes can see.
+  7. The icon-only button has a name (aria-label).
+  8. The link says where it goes; "here" means nothing in a list of links.
+  9. The grey text is dark enough to read (contrast at least 4.5:1, WCAG AA).
+  10. A <form> around it, so Enter in the field submits too.
+-->
+<section class="box" aria-labelledby="signup-title">
+  <h2 id="signup-title" class="title">Stay in the loop</h2>
+  <img ngSrc="/newsletter.svg" width="240" height="120" alt="" />
+  <h3>One email a week, no spam</h3>
+  <p class="readable">We send the best posts of the week, every Monday.</p>
+
+  <form (submit)="$event.preventDefault(); subscribe()" novalidate>
+    <label for="signup-email">Email</label>
+    <input
+      id="signup-email"
+      type="email"
+      autocomplete="email"
+      [value]="email()"
+      (input)="email.set($any($event.target).value)"
+      [class.bad]="invalid()"
+      [attr.aria-invalid]="invalid()"
+      aria-describedby="signup-email-error"
+    />
+    <button type="button" class="icon" aria-label="Clear the email field" (click)="email.set('')">
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1 L11 11 M11 1 L1 11" stroke="currentColor" stroke-width="2" /></svg>
+    </button>
+    <p id="signup-email-error" class="error">
+      @if (invalid()) {
+        Enter an email address like name&#64;example.com.
+      }
+    </p>
+    <button type="submit">Subscribe</button>
+  </form>
+
+  <p role="status">
+    @if (subscribed()) {
+      You are subscribed. See you on Monday!
+    }
+  </p>
+  <p><a href="/privacy">Read our privacy policy</a></p>
+</section>

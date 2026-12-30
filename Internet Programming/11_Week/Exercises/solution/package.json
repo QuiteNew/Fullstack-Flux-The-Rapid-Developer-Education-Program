@@ -1,0 +1,38 @@
+{
+  "name": "solution",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "concurrently --kill-others --names api,app --prefix-colors yellow,cyan \"npm:api\" \"npm:app\"",
+    "app": "ng serve",
+    "api": "node server/prepare.mjs && json-server server/db.json",
+    "api:reset": "node server/prepare.mjs --reset",
+    "build": "ng build",
+    "test": "ng test",
+    "mutate": "node scripts/mutate.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "axe-core": "^4.11.1",
+    "concurrently": "^10.0.7",
+    "jsdom": "^31.0.0",
+    "json-server": "1.0.0-beta.15",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}

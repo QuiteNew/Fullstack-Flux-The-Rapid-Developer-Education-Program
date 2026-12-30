@@ -1,0 +1,45 @@
+<h2>Register <small>(Signal Forms)</small></h2>
+
+@if (registered(); as user) {
+  <p role="status" class="success">Welcome, {{ user.name }}! Your account {{ user.handle }} was created.</p>
+}
+
+<form [formRoot]="form" class="stacked">
+  <label for="reg-name">Name</label>
+  <input id="reg-name" [formField]="form.name" autocomplete="name" aria-describedby="reg-name-errors" />
+  <uacs-field-errors [field]="form.name()" id="reg-name-errors" />
+
+  <label for="reg-username">Username</label>
+  <input id="reg-username" [formField]="form.username" autocomplete="username" aria-describedby="reg-username-errors" />
+  <uacs-field-errors [field]="form.username()" id="reg-username-errors" />
+
+  <label for="reg-email">Email</label>
+  <input id="reg-email" type="email" [formField]="form.email" autocomplete="email" aria-describedby="reg-email-errors" />
+  <uacs-field-errors [field]="form.email()" id="reg-email-errors" />
+
+  <label for="reg-city">City</label>
+  <input id="reg-city" [formField]="form.city" autocomplete="address-level2" aria-describedby="reg-city-errors" />
+  <uacs-field-errors [field]="form.city()" id="reg-city-errors" />
+
+  <label for="reg-password">Password</label>
+  <input id="reg-password" type="password" [formField]="form.password" autocomplete="new-password" aria-describedby="reg-password-errors" />
+  <uacs-field-errors [field]="form.password()" id="reg-password-errors" />
+
+  <label for="reg-confirm">Confirm password</label>
+  <input id="reg-confirm" type="password" [formField]="form.confirmPassword" autocomplete="new-password" aria-describedby="reg-confirm-errors" />
+  <uacs-field-errors [field]="form.confirmPassword()" id="reg-confirm-errors" />
+
+  @for (error of form().errors(); track error.kind) {
+    <p role="alert" class="error">{{ error.message }}</p>
+  }
+
+  <button type="submit" [disabled]="form().submitting()">
+    {{ form().submitting() ? 'Registering…' : 'Register' }}
+  </button>
+</form>
+
+<details class="debug">
+  <summary>The form's state, live</summary>
+  <pre>valid: {{ form().valid() }} · touched: {{ form().touched() }} · dirty: {{ form().dirty() }} · pending: {{ form().pending() }}
+value: {{ model().name }} / {{ model().username }} / {{ model().email }} / {{ model().city }}</pre>
+</details>

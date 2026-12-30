@@ -1,0 +1,145 @@
+:host {
+  display: block;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgb(219 234 254 / 70%), transparent 40%),
+    #f5f7fb;
+}
+
+.registration-card {
+  width: min(100%, 28rem);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #e1e7f0;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem rgb(24 39 75 / 10%);
+}
+
+.card-header {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: #3156a4;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  color: #18243a;
+  font-size: clamp(1.75rem, 5vw, 2.15rem);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin: 0.65rem 0 0;
+  color: #58667c;
+  line-height: 1.5;
+}
+
+form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+label {
+  color: #26344b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #b9c4d5;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #18243a;
+  font: inherit;
+}
+
+input:hover {
+  border-color: #71819a;
+}
+
+input:focus-visible {
+  border-color: #3156a4;
+  outline: 3px solid rgb(49 86 164 / 22%);
+  outline-offset: 1px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-hint,
+.field-error {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.field-hint {
+  color: #58667c;
+}
+
+.field-error {
+  display: grid;
+  min-height: 0.1rem;
+  color: #a32118;
+}
+
+button {
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #254b9b;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  background: #1d3d81;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #3156a4;
+  outline-offset: 3px;
+}
+
+.success-message {
+  margin: 0;
+  color: #17653a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}

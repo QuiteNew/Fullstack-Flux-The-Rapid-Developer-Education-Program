@@ -1,0 +1,31 @@
+<h2>Edit a post</h2>
+<p><a routerLink="/posts">Back to the posts</a></p>
+
+@if (post.isLoading()) {
+  <p role="status">Loading the post…</p>
+} @else if (post.error()) {
+  <p role="alert" class="error">Post {{ id() }} could not be loaded ({{ post.statusCode() ?? 'no answer' }}).</p>
+} @else {
+  <form [formRoot]="form" class="stacked">
+    <label for="post-title">Title</label>
+    <input id="post-title" [formField]="form.title" aria-describedby="post-title-errors" />
+    <uacs-field-errors [field]="form.title()" id="post-title-errors" />
+
+    <label for="post-body">Text</label>
+    <textarea id="post-body" rows="6" [formField]="form.body" aria-describedby="post-body-errors"></textarea>
+    <uacs-field-errors [field]="form.body()" id="post-body-errors" />
+
+    <label for="post-likes">Likes</label>
+    <input id="post-likes" type="number" [formField]="form.likes" aria-describedby="post-likes-errors" />
+    <uacs-field-errors [field]="form.likes()" id="post-likes-errors" />
+
+    @for (error of form().errors(); track error.kind) {
+      <p role="alert" class="error">{{ error.message }}</p>
+    }
+
+    <button type="submit" [disabled]="form().submitting() || !dirty()">
+      {{ form().submitting() ? 'Saving…' : 'Save' }}
+    </button>
+  </form>
+  <p class="hint">{{ dirty() ? 'You have unsaved changes.' : 'No changes.' }}</p>
+}

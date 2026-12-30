@@ -1,0 +1,11 @@
+.box { border: 1px solid #ccc; border-radius: 8px; padding: 1rem 1.25rem; max-width: 22rem; }
+.title { font-size: 1.3rem; font-weight: 700; margin: 0 0 0.5rem; }
+h3, h5 { font-size: 1rem; margin: 0.6rem 0 0.2rem; }
+.faint { color: #b4b4b4; }            /* about 2:1 on white: fails WCAG AA */
+.readable { color: #555; }            /* about 7.5:1 on white: passes */
+.bad { border: 2px solid #d40000; }
+.fake-button { display: inline-block; background: #2c5d8f; color: #fff; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; }
+.good { color: #1b6b2c; margin-left: 0.5rem; }
+.icon { margin-left: 0.3rem; }
+label { display: block; font-weight: 600; margin-top: 0.6rem; }
+form { margin-top: 0.4rem; }

@@ -1,0 +1,12 @@
+<figure class="chart">
+  <svg [attr.viewBox]="'0 0 520 ' + bars().length * 28" role="img" aria-labelledby="chart-caption">
+    @for (bar of bars(); track bar.post.id) {
+      <g [attr.transform]="'translate(0,' + bar.y + ')'">
+        <text x="0" y="17" font-size="12">{{ bar.post.title.slice(0, 22) }}</text>
+        <rect x="170" y="4" height="18" [attr.width]="bar.width" fill="#2c5d8f" />
+        <text [attr.x]="176 + bar.width" y="17" font-size="12">{{ bar.post.likes }}</text>
+      </g>
+    }
+  </svg>
+  <figcaption id="chart-caption">The {{ bars().length }} most liked posts</figcaption>
+</figure>

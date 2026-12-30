@@ -1,0 +1,23 @@
+<h2>Posts</h2>
+
+@if (posts.isLoading()) {
+  <p role="status">Loading posts…</p>
+} @else if (posts.error()) {
+  <p role="alert" class="error">The posts could not be loaded. Is the server running (npm run api)?</p>
+} @else {
+  <ul class="post-list">
+    @for (post of posts.value(); track post.id) {
+      <li>
+        <a [routerLink]="['/posts', post.id, 'edit']">{{ post.title }}</a>
+        <span class="hint">
+          {{ post.likes }} likes
+          @if (post.publishedAt; as date) {
+            · {{ date | date: 'mediumDate' }}
+          }
+        </span>
+      </li>
+    } @empty {
+      <li>No posts.</li>
+    }
+  </ul>
+}

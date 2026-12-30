@@ -1,0 +1,113 @@
+<main class="page">
+  <section class="registration-card" aria-labelledby="registration-title">
+    <header class="card-header">
+      <p class="eyebrow">WELCOME</p>
+      <h1 id="registration-title">Create your account</h1>
+      <p class="intro">Join us in just a few steps. All fields are required.</p>
+    </header>
+
+    <form
+      [formGroup]="registrationForm"
+      (ngSubmit)="onSubmit()"
+      (input)="onFormInput()"
+      novalidate
+    >
+      <div class="field">
+        <label for="full-name">Full name</label>
+        <input
+          id="full-name"
+          type="text"
+          formControlName="fullName"
+          autocomplete="name"
+          [attr.aria-invalid]="registrationForm.controls.fullName.touched && registrationForm.controls.fullName.invalid ? 'true' : null"
+          aria-describedby="full-name-error"
+        />
+        <p class="field-error" id="full-name-error" aria-live="polite">
+          @if (registrationForm.controls.fullName.touched && registrationForm.controls.fullName.hasError('required')) {
+            <span>Enter your full name.</span>
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          [attr.aria-invalid]="registrationForm.controls.email.touched && registrationForm.controls.email.invalid ? 'true' : null"
+          aria-describedby="email-error"
+        />
+        <p class="field-error" id="email-error" aria-live="polite">
+          @if (registrationForm.controls.email.touched && registrationForm.controls.email.hasError('required')) {
+            <span>Enter your email address.</span>
+          }
+          @if (registrationForm.controls.email.touched && registrationForm.controls.email.hasError('email')) {
+            <span>Enter a valid email address.</span>
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+          [attr.aria-invalid]="registrationForm.controls.password.touched && registrationForm.controls.password.invalid ? 'true' : null"
+          aria-describedby="password-hint password-error"
+        />
+        <p class="field-hint" id="password-hint">
+          At least 8 characters, including an uppercase letter, a lowercase letter, and a number.
+        </p>
+        <p class="field-error" id="password-error" aria-live="polite">
+          @if (registrationForm.controls.password.touched && registrationForm.controls.password.hasError('required')) {
+            <span>Enter a password.</span>
+          }
+          @if (registrationForm.controls.password.touched && registrationForm.controls.password.hasError('minlength')) {
+            <span>Use at least 8 characters.</span>
+          }
+          @if (registrationForm.controls.password.touched && registrationForm.controls.password.hasError('lowercase')) {
+            <span>Include a lowercase letter.</span>
+          }
+          @if (registrationForm.controls.password.touched && registrationForm.controls.password.hasError('uppercase')) {
+            <span>Include an uppercase letter.</span>
+          }
+          @if (registrationForm.controls.password.touched && registrationForm.controls.password.hasError('number')) {
+            <span>Include a number.</span>
+          }
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="confirm-password">Confirm password</label>
+        <input
+          id="confirm-password"
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+          [attr.aria-invalid]="registrationForm.controls.confirmPassword.touched && (registrationForm.controls.confirmPassword.invalid || registrationForm.hasError('passwordMismatch')) ? 'true' : null"
+          aria-describedby="confirm-password-error"
+        />
+        <p class="field-error" id="confirm-password-error" aria-live="polite">
+          @if (registrationForm.controls.confirmPassword.touched && registrationForm.controls.confirmPassword.hasError('required')) {
+            <span>Confirm your password.</span>
+          }
+          @if (registrationForm.controls.confirmPassword.touched && registrationForm.hasError('passwordMismatch')) {
+            <span>Passwords do not match.</span>
+          }
+        </p>
+      </div>
+
+      <button type="submit">Create account</button>
+
+      @if (registrationSuccess()) {
+        <p class="success-message" role="status">
+          Your details are valid and ready to submit.
+        </p>
+      }
+    </form>
+  </section>
+</main>

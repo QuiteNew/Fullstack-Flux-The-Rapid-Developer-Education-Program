@@ -1,0 +1,26 @@
+:root { font-family: system-ui, sans-serif; font-size: 17px; color: #1d1d1f; }
+body { margin: 0; padding: 1.5rem 2rem; max-width: 60rem; }
+input, select, textarea, button { font: inherit; padding: 0.3rem 0.5rem; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #2c5d8f; outline-offset: 2px; }
+
+.stacked { display: grid; gap: 0.25rem; max-width: 26rem; }
+.stacked label { font-weight: 600; margin-top: 0.6rem; }
+.stacked button { margin-top: 1rem; justify-self: start; }
+.field-errors p { margin: 0.1rem 0; }
+
+.error { color: #b00020; font-weight: 600; }
+.success { color: #1b6b2c; font-weight: 600; }
+.hint { color: #555; }
+.debug { margin-top: 1.5rem; color: #444; }
+.debug pre { background: #f1f1f4; padding: 0.6rem; white-space: pre-wrap; }
+
+/* ng-invalid / ng-touched: reactive forms add them always, Signal Forms because app.config.ts asks. */
+input.ng-invalid.ng-touched, textarea.ng-invalid.ng-touched { border: 2px solid #b00020; }
+.post-list li { margin-bottom: 0.4rem; }
+.post-list .hint { margin-left: 0.5rem; font-size: 0.9em; }
+.side-by-side { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+.spacer { height: 110vh; display: grid; place-items: center; color: #666; border: 1px dashed #bbb; margin: 1rem 0; }
+.chart svg { width: 100%; max-width: 40rem; }
+.chart-placeholder { min-height: 6rem; }
