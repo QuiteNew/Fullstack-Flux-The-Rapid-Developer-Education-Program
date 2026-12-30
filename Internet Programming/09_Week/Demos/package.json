@@ -1,0 +1,12 @@
+{
+  "name": "lecture09-demos",
+  "private": true,
+  "type": "module",
+  "description": "Class 17 demos run with `node 01-new-or-inject.ts`; Class 18's routing lab is a separate Angular app in routing-lab/.",
+  "dependencies": {
+    "@angular/compiler": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  }
+}
